@@ -91,6 +91,15 @@ const readResponseBody = (
       fail(err);
     });
 
+    // pipe() does not forward errors from the response to the gunzip stream.
+    // Without this, a connection that drops mid-body leaves the gunzip stream
+    // open forever and the request never settles.
+    if (stream !== res) {
+      res.on("error", (err) => {
+        fail(err);
+      });
+    }
+
     stream.on("end", () => {
       if (settled) {
         return;

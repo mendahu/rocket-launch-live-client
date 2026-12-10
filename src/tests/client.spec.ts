@@ -208,6 +208,46 @@ describe("rllc Client", () => {
     scope.done();
   });
 
+  it("should reject when a gzip response is cut off mid-body", async () => {
+    const zlib = await import("node:zlib");
+    const { Readable } = await import("node:stream");
+    const compressed = zlib.gzipSync(
+      Buffer.from(JSON.stringify({ result: [], pad: "x".repeat(5000) }))
+    );
+
+    // Send part of the gzip body, then fail like a dropped connection.
+    let sent = false;
+    const body = new Readable({
+      read() {
+        if (!sent) {
+          sent = true;
+          this.push(compressed.subarray(0, 20));
+          return;
+        }
+        setImmediate(() => this.destroy(new Error("aborted")));
+      },
+    });
+
+    const scope = nock("https://fdo.rocketlaunch.live")
+      .get("/json/launches")
+      .reply(200, () => body, {
+        "Content-Encoding": "gzip",
+        "Content-Type": "application/json",
+      });
+
+    const client = rllc("aac004f6-07ab-4f82-bff2-71d977072c56");
+
+    await expect(client.launches()).rejects.toEqual({
+      error: "Unknown error",
+      statusCode: null,
+      message:
+        "RLLC recieved an unknown error. This usually means that the HTTP request did not complete",
+      server_response: null,
+    });
+
+    scope.done();
+  });
+
   it("should not pass api key to params normally", async () => {
     const scope = nock("https://fdo.rocketlaunch.live", {
       reqheaders: {

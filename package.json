@@ -1,6 +1,6 @@
 {
   "name": "rocket-launch-live-client",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A Node.JS client for interacting with the RocketLaunch.Live API",
   "type": "module",
   "types": "./lib/index.d.ts",

@@ -14,7 +14,7 @@ type Equal<X, Y> = (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y
 type Expect<T extends true> = T;
 
 describe("RLLResponse limit property", () => {
-  it("requires limit on all endpoint responses", () => {
+  it("requires limit on all paginated endpoint responses", () => {
     type _LaunchesLimit = Expect<
       Equal<RLLResponse<RLLEntity.Launch[]>["limit"], number>
     >;
@@ -50,7 +50,7 @@ describe("RLLResponse limit property", () => {
   });
 
   it("rejects a response that omits limit", () => {
-    // @ts-expect-error limit is required on all responses
+    // @ts-expect-error limit is required on all paginated responses
     const response: RLLResponse<RLLEntity.Company[]> = {
       valid_auth: true,
       count: 25,

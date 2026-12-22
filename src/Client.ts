@@ -4,6 +4,7 @@ import {
   RLLEntity,
   RLLQueryConfig,
   RLLResponse,
+  RLLSpecialEventsResponse,
 } from "./types/application.js";
 import {
   fetcher,
@@ -252,6 +253,32 @@ export class RLLClient {
   ): Promise<RLLResponse<RLLEntity.Pad[]>> {
     const params = queryOptionsValidator(RLLEndPoint.PADS, options);
     return this.query<RLLResponse<RLLEntity.Pad[]>>(RLLEndPoint.PADS, params);
+  }
+
+  /**
+   * Fetch special events
+   *
+   * @public
+   * @function
+   *
+   * @param {Object} [options] - Special Event Search Options
+   * @param {number | string} options.id - Special Event id
+   * @param {number | string} options.page - Page number of results
+   *
+   * @returns {Promise<RLLSpecialEventsResponse>} Array of special events with a count. Unlike other endpoints, auth and pagination properties are not included.
+   *
+   * @example
+   *
+   * const response = await client.specialEvents()
+   */
+  public specialEvents(
+    options?: RLLQueryConfig.SpecialEvents
+  ): Promise<RLLSpecialEventsResponse> {
+    const params = queryOptionsValidator(RLLEndPoint.SPECIAL_EVENTS, options);
+    return this.query<RLLSpecialEventsResponse>(
+      RLLEndPoint.SPECIAL_EVENTS,
+      params
+    );
   }
 
   /**

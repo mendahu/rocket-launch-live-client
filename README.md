@@ -13,6 +13,7 @@
   - [Locations](#locations)
   - [Missions](#missions)
   - [Pads](#pads)
+  - [Special Events](#special_events)
   - [Tags](#tags)
   - [Vehicles](#vehicles)
 - [Watcher](#watcher)
@@ -90,7 +91,7 @@ Requests send `Accept-Encoding: gzip` and transparently decode gzip responses fr
 
 ## Endpoints
 
-All endpoints return the following response format, where `T` is an array of results:
+All endpoints except [Special Events](#special_events) return the following response format, where `T` is an array of results:
 
 ```ts
 type RLLResponse<T> = {
@@ -104,7 +105,7 @@ type RLLResponse<T> = {
 };
 ```
 
-All endpoints return a maximum of 25 results per page. A `page` argument can be passed to retrieve incremental results.
+These endpoints return a maximum of 25 results per page. A `page` argument can be passed to retrieve incremental results.
 
 ```js
 const response = await client.launches({ page: 2 });
@@ -322,6 +323,36 @@ const options = {
   // Pad country
   // ISO 3166 Alpha 2 Country Code
   country_code: "US",
+};
+```
+
+<a name="special_events"></a>
+
+### Special Events
+
+```js
+const response = await client.specialEvents(options);
+```
+
+Optional search parameters:
+
+```js
+const options = {
+  // Special event numeric id
+  // Also accepts number-parseable strings like "1"
+  id: 1,
+
+  // Page number of results
+  page: 1,
+};
+```
+
+This endpoint returns a smaller response format than the others, without the auth and pagination properties. It is exported as `RLLSpecialEventsResponse`:
+
+```ts
+type RLLSpecialEventsResponse = {
+  count: number;
+  result: RLLEntity.SpecialEvent[];
 };
 ```
 

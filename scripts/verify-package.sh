@@ -131,6 +131,7 @@ for (const method of [
   "locations",
   "missions",
   "pads",
+  "specialEvents",
   "tags",
   "vehicles",
 ]) {

@@ -244,6 +244,10 @@ const optionsMap: Record<RLLEndPoint, any> = {
     state_abbr: validators.stateCode,
     country_code: validators.countryCode,
   },
+  special_events: {
+    page: validators.number,
+    id: validators.number,
+  },
   tags: {
     page: validators.number,
     id: validators.number,
@@ -264,6 +268,7 @@ export const queryOptionsValidator = (
     | RLLQueryConfig.Locations
     | RLLQueryConfig.Missions
     | RLLQueryConfig.Pads
+    | RLLQueryConfig.SpecialEvents
     | RLLQueryConfig.Tags
     | RLLQueryConfig.Vehicles
 ): URLSearchParams => {

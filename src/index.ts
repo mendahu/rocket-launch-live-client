@@ -4,6 +4,7 @@ import { RLLClientOptions } from "./types/application.js";
 export {
   RLLEndPoint,
   RLLResponse,
+  RLLSpecialEventsResponse,
   RLLClientOptions,
   RLLQueryConfig,
   RLLEntity,

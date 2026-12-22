@@ -6,6 +6,7 @@ export const RLLEndPoint = {
   LOCATIONS: "locations",
   MISSIONS: "missions",
   PADS: "pads",
+  SPECIAL_EVENTS: "special_events",
   TAGS: "tags",
   VEHICLES: "vehicles",
 } as const;
@@ -45,15 +46,21 @@ export namespace RLLEntity {
   export type LaunchResult =
     (typeof LaunchResult)[keyof typeof LaunchResult];
 
+  /**
+   * Media attached to launches and special events. Optional properties are not
+   * returned by every endpoint.
+   */
   export interface Media extends RLLRecord {
+    caption?: string | null;
     media_url: string | null;
     youtube_vidid: string | null;
+    youtube_chanid?: string | null;
     x_postid: string | null;
     x_accountid: string | null;
     bilibili_roomid: string | null;
-    featured: boolean;
-    ldfeatured: boolean;
-    approved: boolean;
+    featured?: boolean;
+    ldfeatured?: boolean;
+    approved?: boolean;
     live_status: boolean | null;
   }
 
@@ -130,6 +137,14 @@ export namespace RLLEntity {
     name: string;
     full_name: string;
     location: Omit<Location, "pads" | "utc_offset" | "latitute" | "statename">;
+  }
+
+  export interface SpecialEvent extends RLLRecord {
+    title: string;
+    start_time: string;
+    end_time: string;
+    active: boolean;
+    media: Media;
   }
 
   export interface Tag extends RLLRecord {
@@ -212,6 +227,8 @@ export namespace RLLQueryConfig {
     country_code?: ISO3166Alpha2.CountryCode;
   }
 
+  export interface SpecialEvents extends Base {}
+
   export interface Tags extends Base {
     text?: string | number;
   }
@@ -240,6 +257,15 @@ export type RLLResponse<T> = {
   total: number;
   last_page: number;
   result: T;
+};
+
+/**
+ * Response format of the special_events endpoint, which does not include the
+ * auth and pagination properties found on {@link RLLResponse}.
+ */
+export type RLLSpecialEventsResponse = {
+  count: number;
+  result: RLLEntity.SpecialEvent[];
 };
 
 export type RLLError = {

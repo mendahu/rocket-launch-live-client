@@ -46,15 +46,21 @@ export namespace RLLEntity {
   export type LaunchResult =
     (typeof LaunchResult)[keyof typeof LaunchResult];
 
+  /**
+   * Media attached to launches and special events. Optional properties are not
+   * returned by every endpoint.
+   */
   export interface Media extends RLLRecord {
+    caption?: string | null;
     media_url: string | null;
     youtube_vidid: string | null;
+    youtube_chanid?: string | null;
     x_postid: string | null;
     x_accountid: string | null;
     bilibili_roomid: string | null;
-    featured: boolean;
-    ldfeatured: boolean;
-    approved: boolean;
+    featured?: boolean;
+    ldfeatured?: boolean;
+    approved?: boolean;
     live_status: boolean | null;
   }
 
@@ -133,23 +139,12 @@ export namespace RLLEntity {
     location: Omit<Location, "pads" | "utc_offset" | "latitute" | "statename">;
   }
 
-  export interface SpecialEventMedia extends RLLRecord {
-    caption: string | null;
-    media_url: string | null;
-    youtube_vidid: string | null;
-    youtube_chanid: string | null;
-    x_postid: string | null;
-    x_accountid: string | null;
-    bilibili_roomid: string | null;
-    live_status: boolean;
-  }
-
   export interface SpecialEvent extends RLLRecord {
     title: string;
     start_time: string;
     end_time: string;
     active: boolean;
-    media: SpecialEventMedia;
+    media: Media;
   }
 
   export interface Tag extends RLLRecord {
